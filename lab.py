@@ -1,6 +1,5 @@
 import torch
 def zeropower_via_newtonschulz5(G, steps):
-
     """
     Newton-Schulz iteration to compute the zeroth power / orthogonalization of G. We opt to use a
     quintic iteration whose coefficients are selected to maximize the slope at zero. For the purpose
@@ -12,7 +11,7 @@ def zeropower_via_newtonschulz5(G, steps):
     """
     assert len(G.shape) == 2
     a, b, c = (3.4445, -4.7750, 2.0315)
-    X = G.bfoat16()
+    X = G.bfloat16()
     if G.size(0) > G.size(1):
         X = X.T
     # Ensure spectral norm is at most 1
